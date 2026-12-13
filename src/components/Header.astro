@@ -1,0 +1,106 @@
+---
+const currentPath = Astro.url.pathname;
+---
+<header class="navbar">
+  <div class="container">
+    <a href="/" class="brand">
+      <span class="brand-icon">🔥</span>
+      <div>
+        <span class="brand-name">SABORES & ANTOJOS</span>
+        <span class="brand-sub">Cocina Fusión & Tradición</span>
+      </div>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="/" class={currentPath === '/' ? 'active' : ''}>Catálogo</a>
+      <a href="/combos" class={currentPath === '/combos' ? 'active' : ''}>Combos & Promos</a>
+      <a href="/nosotros" class={currentPath === '/nosotros' ? 'active' : ''}>Nosotros</a>
+      <a href="/pedidos" class="btn-wpp">📲 Pedir por WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    background-color: #141210;
+    color: #ffffff;
+    padding: 0.9rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid #f59e0b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .brand-icon {
+    font-size: 1.8rem;
+    background: #ea580c;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+  }
+  .brand-name {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+  .brand-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .nav-menu a {
+    color: #d6d3d1;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-menu a:hover,
+  .nav-menu a.active {
+    color: #fbbf24;
+    border-bottom-color: #fbbf24;
+  }
+  .btn-wpp {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 8px;
+    border-bottom: none !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 10px rgba(22, 163, 74, 0.4);
+  }
+  .btn-wpp:hover {
+    background-color: #15803d !important;
+    transform: translateY(-1px);
+  }
+</style>

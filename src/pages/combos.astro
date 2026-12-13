@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const combos = [
+  {
+    titulo: "🌅 Combo Desayuno Completo",
+    incluye: "1 Tigrillo con queso y chicharrón + 2 Panes de Yuca con Yogurt + 1 Café pasado o Chocolate",
+    antes: "$9.50",
+    ahora: "$7.50",
+    etiqueta: "Más Vendido"
+  },
+  {
+    titulo: "🌊 Combo Costeño & Mar",
+    incluye: "1 Encebollado de albacora + 2 Empanadas de Verde + 1 Agua de Coco helada",
+    antes: "$9.50",
+    ahora: "$7.99",
+    etiqueta: "Ideal Almuerzo"
+  },
+  {
+    titulo: "🔥 Combo Noche de Amigos",
+    incluye: "10 bocados Sushi Tempura + 8 Alitas BBQ + 1 Pizza Hawaiana mediana",
+    antes: "$23.90",
+    ahora: "$19.50",
+    etiqueta: "Para Compartir"
+  },
+  {
+    titulo: "🍰 Combo Tarde Dulce",
+    incluye: "1 Porción Torta Maya + 2 Donas de Chocolate + 2 Cafés o Chocolates calientes",
+    antes: "$11.50",
+    ahora: "$8.90",
+    etiqueta: "Merienda"
+  }
+];
+---
+
+<Layout title="Combos y Promociones | Sabores & Antojos">
+  <section class="page-header">
+    <div class="container">
+      <h1>🎁 Combos & Promociones Especiales</h1>
+      <p>Combinaciones pensadas para cada momento del día a un precio especial.</p>
+    </div>
+  </section>
+
+  <section class="container combos-grid">
+    {combos.map((combo) => (
+      <article class="combo-card">
+        <span class="ribbon">{combo.etiqueta}</span>
+        <h2>{combo.titulo}</h2>
+        <p class="desc">{combo.incluye}</p>
+        <div class="price-row">
+          <span class="old-price">Antes: {combo.antes}</span>
+          <span class="new-price">{combo.ahora}</span>
+        </div>
+        <a href="/pedidos" class="btn-combo">Pedir este Combo por WhatsApp</a>
+      </article>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .page-header {
+    background: #292524;
+    color: #ffffff;
+    padding: 3.5rem 0;
+    text-align: center;
+    border-bottom: 4px solid #ea580c;
+  }
+  .page-header h1 {
+    font-size: 2.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .page-header p {
+    color: #d6d3d1;
+    font-size: 1.1rem;
+  }
+  .combos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding-top: 3.5rem;
+  }
+  .combo-card {
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ribbon {
+    align-self: flex-start;
+    background: #ea580c;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .combo-card h2 {
+    font-size: 1.4rem;
+    color: #1c1917;
+    margin-bottom: 0.75rem;
+  }
+  .desc {
+    color: #57534e;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .old-price {
+    text-decoration: line-through;
+    color: #a8a29e;
+    font-size: 0.95rem;
+  }
+  .new-price {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #16a34a;
+  }
+  .btn-combo {
+    display: block;
+    text-align: center;
+    background: #1c1917;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.85rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .btn-combo:hover {
+    background: #ea580c;
+  }
+</style>

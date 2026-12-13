@@ -1,11 +1,257 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const catalogo = [
+  {
+    categoria: "🇪🇨 Típicos & Desayunos",
+    platos: [
+      { nombre: "Tigrillo", desc: "Verde majado con queso, huevo revuelto y chicharrón crocante.", precio: "$4.50", img: "/images/mosaico-1.jpg", pos: "0% 0%" },
+      { nombre: "Encebollado", desc: "Caldo tradicional con albacora fresca, yuca, cebolla curtida y chifles.", precio: "$4.00", img: "/images/mosaico-1.jpg", pos: "50% 0%" },
+      { nombre: "Empanadas de Verde", desc: "Orden de 3 empanadas crocantes rellenas de queso o camarón.", precio: "$3.00", img: "/images/mosaico-1.jpg", pos: "100% 0%" },
+      { nombre: "Plátano Frito", desc: "Porción dorada al punto ideal con salsa de la casa.", precio: "$2.00", img: "/images/mosaico-1.jpg", pos: "0% 50%" },
+      { nombre: "Maduro con Queso", desc: "Plátano maduro asado cubierto con abundante queso fresco.", precio: "$2.75", img: "/images/mosaico-1.jpg", pos: "50% 50%" },
+      { nombre: "Pan de Maíz", desc: "Recién horneado, suave y con el toque dulce tradicional.", precio: "$1.50", img: "/images/mosaico-1.jpg", pos: "100% 50%" },
+      { nombre: "Pan de Yuca con Yogurt", desc: "Porción de 5 panes calientitos con vaso de yogurt natural o mora.", precio: "$3.25", img: "/images/mosaico-1.jpg", pos: "0% 100%" },
+    ]
+  },
+  {
+    categoria: "🦐 Especialidades del Mar",
+    platos: [
+      { nombre: "Camarón", desc: "Al ajillo, apanado o a la plancha con patacones y ensalada.", precio: "$8.50", img: "/images/mosaico-1.jpg", pos: "50% 100%" },
+      { nombre: "Pulpo", desc: "Pulpo tierno salteado al grill con mantequilla de ajo y hierbas.", precio: "$10.50", img: "/images/mosaico-1.jpg", pos: "100% 100%" },
+      { nombre: "Pescado", desc: "Filete fresco frito o encocado acompañado de arroz y patacones.", precio: "$7.50", img: "/images/mosaico-2.jpg", pos: "0% 0%" },
+    ]
+  },
+  {
+    categoria: "🔥 Fusión & Comida Rápida",
+    platos: [
+      { nombre: "Sushi Tempura", desc: "10 bocados crocantes rellenos de camarón, queso crema y aguacate.", precio: "$7.90", img: "/images/mosaico-2.jpg", pos: "50% 0%" },
+      { nombre: "Alitas", desc: "8 alitas bañadas en salsa BBQ, miel mostaza o picante con papas.", precio: "$6.50", img: "/images/mosaico-2.jpg", pos: "100% 0%" },
+      { nombre: "Pollo Crujiente (Estilo KFC)", desc: "3 presas extra crocantes con receta secreta de especias y papas.", precio: "$6.00", img: "/images/mosaico-2.jpg", pos: "0% 50%" },
+      { nombre: "Pizza Hawaiana", desc: "Masa artesanal con queso mozzarella, jamón ahumado y piña caramelizada.", precio: "$9.50", img: "/images/mosaico-2.jpg", pos: "50% 50%" },
+    ]
+  },
+  {
+    categoria: "🍰 Cafetería, Frutas & Postres",
+    platos: [
+      { nombre: "Tortas Maya", desc: "Porción generosa de pastel esponjoso tradicional relleno de crema.", precio: "$3.50", img: "/images/mosaico-2.jpg", pos: "100% 50%" },
+      { nombre: "Donas de Chocolate", desc: "Esponjosas y cubiertas con glaseado intenso de cacao.", precio: "$1.75", img: "/images/mosaico-2.jpg", pos: "0% 100%" },
+      { nombre: "Chocolate", desc: "Taza grande de chocolate caliente artesanal y espumoso.", precio: "$2.25", img: "/images/mosaico-2.jpg", pos: "50% 100%" },
+      { nombre: "Café", desc: "Café pasado aromático, americano o cappuccino.", precio: "$1.75", img: "/images/mosaico-2.jpg", pos: "50% 100%" },
+      { nombre: "Agua de Coco", desc: "Natural, helada y refrescante directamente del coco.", precio: "$2.50", img: "/images/mosaico-2.jpg", pos: "100% 100%" },
+      { nombre: "Mango", desc: "Vaso grande de mango maduro picado (natural o con sal y limón).", precio: "$2.00", img: "/images/mosaico-2.jpg", pos: "100% 100%" },
+      { nombre: "Fresas", desc: "Copa de fresas frescas seleccionadas con crema chantilly.", precio: "$2.75", img: "/images/mosaico-2.jpg", pos: "100% 100%" },
+    ]
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Catálogo Completo | Sabores & Antojos">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Menú Completo 2026</span>
+        <h1>Todo lo que te encanta, en una sola mesa</h1>
+        <p>
+          Explora nuestro catálogo completo: desde desayunos tradicionales ecuatorianos y mariscos frescos, 
+          hasta sushi tempura, alitas, pizza y postres artesanales.
+        </p>
+        <div class="hero-actions">
+          <a href="/pedidos" class="btn-primary">Armar Pedido WhatsApp</a>
+          <a href="/combos" class="btn-secondary">Ver Combos del Día</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrapper">
+        <img src="/images/banquete-catalogo.jpg" alt="Banquete completo de Sabores y Antojos" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container catalog-section">
+    {catalogo.map((grupo) => (
+      <div class="category-block">
+        <h2>{grupo.categoria}</h2>
+        <div class="cards-grid">
+          {grupo.platos.map((plato) => (
+            <article class="product-card">
+              <div 
+                class="dish-photo" 
+                style={`background-image: url('${plato.img}'); background-position: ${plato.pos};`}
+                role="img"
+                aria-label={plato.nombre}
+              ></div>
+              <div class="card-body">
+                <div>
+                  <div class="card-top">
+                    <h3>{plato.nombre}</h3>
+                    <span class="price">{plato.precio}</span>
+                  </div>
+                  <p>{plato.desc}</p>
+                </div>
+                <a href="/pedidos" class="card-link">Agregar al pedido →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
 </Layout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1c1917 0%, #431407 100%);
+    color: #ffffff;
+    padding: 4rem 0;
+    border-bottom: 4px solid #f59e0b;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  @media (max-width: 850px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #1c1917;
+    font-weight: 800;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: #e7e5e4;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: #ea580c;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.9rem 1.6rem;
+    border-radius: 8px;
+  }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.9rem 1.6rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .hero-img-wrapper img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+  }
+  .catalog-section {
+    padding-top: 2rem;
+  }
+  .category-block {
+    margin-top: 3.5rem;
+  }
+  .category-block h2 {
+    font-size: 1.8rem;
+    color: #1c1917;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid #ea580c;
+    display: inline-block;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+  .dish-photo {
+    width: 100%;
+    height: 190px;
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    border-bottom: 2px solid #f59e0b;
+  }
+  .card-body {
+    padding: 1.35rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+  .card-top h3 {
+    font-size: 1.15rem;
+    color: #1c1917;
+  }
+  .price {
+    background: #fef3c7;
+    color: #b45309;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .product-card p {
+    color: #57534e;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+  }
+  .card-link {
+    color: #ea580c;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+</style>
